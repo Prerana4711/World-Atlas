@@ -2,6 +2,8 @@
 
 Explore 250 countries and territories: search, sort, filter and open a detailed page for each one.
 
+**Live demo:** https://world-atlas-murex.vercel.app/ · Built by [Prerana Gupta](https://portfoliodec2026.vercel.app/)
+
 ## Features
 - Browse every country with its flag, population, region and capital
 - Search by country name or capital
