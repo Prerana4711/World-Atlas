@@ -3,7 +3,6 @@ import FooterApi from '../../api/FooterApi.json'
 import { IoCallSharp } from "react-icons/io5";
 import { MdPlace } from "react-icons/md";
 import { TbMailPlus } from "react-icons/tb"
-import { NavLink } from 'react-router-dom'
 
 const Footer = () => {
   
@@ -19,7 +18,7 @@ const Footer = () => {
       case 'MdPlace':
         return (
           <a 
-            href="https://maps.google.com/?q=Noida City Center" 
+            href="https://maps.google.com/?q=Noida%20City%20Center"
             target="_blank" 
             rel="noopener noreferrer"
           >
@@ -48,9 +47,9 @@ const Footer = () => {
       <div className='grid container grid-three-cols'>
         {
           FooterApi.map((footerdata, index) => {
-            const { icon, title, detail } = footerdata;
+            const { icon, title } = footerdata;
             return (
-              <div className='footer-contact' key={index}>
+              <div className='footer-contact' key={title || index}>
                 <div className='icon'>{footerIcon[icon]}</div>
                 <div className='footer-contact-text'>
                   <p>{title}</p>
@@ -67,8 +66,10 @@ const Footer = () => {
       <div className='copyright-area'>
         <div className='container'>
           <p>
-            Copyright &copy; 2026, All Right Reserved
-            <NavLink to="https://google.com" target='_blank'>Prerana Gupta</NavLink>
+            Copyright &copy; {new Date().getFullYear()}, All rights reserved.{' '}
+            <a href="https://portfoliodec2026.vercel.app/" target='_blank' rel='noreferrer'>Prerana Gupta</a>
+            {' · '}Country data from{' '}
+            <a href="https://restcountries.com" target='_blank' rel='noreferrer'>REST Countries</a>
           </p>
         </div>
       </div>

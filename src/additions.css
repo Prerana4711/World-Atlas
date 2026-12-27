@@ -1,0 +1,258 @@
+/* ======================================= */
+/* Additions: results count, status boxes, card links, detail extras        */
+/* Same palette as App.css: #2e86c1 accent on dark gradients.               */
+/* ======================================= */
+
+:focus-visible {
+  outline: 3px solid #2e86c1;
+  outline-offset: 2px;
+}
+
+/* Active page in the header */
+nav ul li a.active {
+  color: #2e86c1;
+}
+
+/* The hamburger is a real button now */
+.hamburger {
+  background: none;
+  border: 0;
+  padding: 6px;
+  margin-left: auto; /* keep it at the right edge on phones */
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.navbar-grid {
+  width: 100%;
+}
+
+/* Hero button is a link styled like the old button */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* "Showing 42 of 250 countries" */
+.results-count {
+  margin: -20px 0 0 2rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+}
+
+/* Long names get an ellipsis instead of being cut at 10 letters */
+.countryInfo .card-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* "Read More" is a link styled like the old button */
+.countryInfo .card-link {
+  margin-top: auto;
+  display: block;
+  padding: 12px 20px;
+  background-color: #2e86c1;
+  color: white;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.countryInfo .card-link:hover {
+  background-color: #1a5a8c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(46, 134, 193, 0.3);
+}
+
+.countryInfo p:last-of-type {
+  margin-bottom: 20px;
+}
+
+.flag-emoji {
+  font-size: 96px;
+  line-height: 150px;
+}
+
+.flag-emoji--large {
+  font-size: 160px;
+  line-height: 1;
+}
+
+/* Error, empty and not-found boxes */
+.status-message {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid #2e86c1;
+  border-radius: 20px;
+}
+
+.status-message__title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.status-message__text {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.status-message__button {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #2e86c1;
+  color: white;
+  border: 1px solid #2e86c1;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.status-message__button:hover {
+  background-color: #1a5a8c;
+}
+
+.status-message__button--ghost {
+  background: transparent;
+}
+
+/* 404 / error page */
+.error-page {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.error-page__code {
+  font-size: 72px;
+  font-weight: 800;
+  color: #2e86c1;
+}
+
+.error-page p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.error-page__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* Country detail */
+.country-details-card .country-flag {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.country-details-card .country-content .country-name {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(46, 134, 193, 0.3);
+}
+
+.country-details-card .country-official {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+.country-details-card .country-summary {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+}
+
+.country-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.country-links a {
+  color: #5dade2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.country-links a:hover {
+  text-decoration: underline;
+}
+
+.border-countries ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.border-countries a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(46, 134, 193, 0.5);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.border-countries a:hover {
+  background-color: rgba(46, 134, 193, 0.25);
+}
+
+.border-countries__none {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Footer credit links */
+.copyright-area a {
+  color: #5dade2;
+  text-decoration: none;
+}
+
+.copyright-area a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+  .results-count {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .country-details-card .country-content .country-name {
+    font-size: 28px;
+  }
+}

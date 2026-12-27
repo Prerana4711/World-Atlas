@@ -1,37 +1,48 @@
 import React, { useState } from 'react'
-import { NavLink } from 'react-router'
+import { NavLink } from 'react-router-dom'
+
+const LINKS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+  { to: '/country', label: 'Country' },
+  { to: '/contact', label: 'Contact' },
+]
 
 const Header = () => {
-  const [show, setShow] = useState(false);
-  
-  const handleButtonToggle = () => {
-    setShow(!show);
-  };
- const handleLinkClick = () => {
-    setShow(false);
-  };
+  const [show, setShow] = useState(false)
+
   return (
     <header>
       <div className='container'>
         <div className='navbar-grid'>
           <div className='logo'>
-            <NavLink to='/'><h1>WorldAtlas</h1></NavLink>
+            <NavLink to='/' onClick={() => setShow(false)}><h1>WorldAtlas</h1></NavLink>
           </div>
-          
-          <nav className={show ? "show" : ""}>
+
+          <nav id='main-nav' className={show ? 'show' : ''} aria-label='Main'>
             <ul>
-              <li><NavLink to={"/"}  onClick={handleLinkClick}>Home</NavLink></li>
-              <li><NavLink to={"/about"}  onClick={handleLinkClick}>About</NavLink></li>
-              <li><NavLink to={"/country"}  onClick={handleLinkClick}>Country</NavLink></li>
-              <li><NavLink to={"/contact"}  onClick={handleLinkClick}>Contact</NavLink></li>
+              {LINKS.map((link) => (
+                <li key={link.to}>
+                  <NavLink to={link.to} end={link.end} onClick={() => setShow(false)}>
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </nav>
-          
-          <div className="hamburger" onClick={handleButtonToggle}>
+
+          <button
+            type='button'
+            className='hamburger'
+            aria-label={show ? 'Close menu' : 'Open menu'}
+            aria-expanded={show}
+            aria-controls='main-nav'
+            onClick={() => setShow((s) => !s)}
+          >
             <div></div>
             <div></div>
             <div></div>
-          </div>
+          </button>
         </div>
       </div>
     </header>

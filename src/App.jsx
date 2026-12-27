@@ -1,5 +1,6 @@
 import React from 'react'
 import "./App.css"
+import "./additions.css"
 import Home from "./pages/Home"
 import About from "./pages/About"
 import Country from "./pages/Country"

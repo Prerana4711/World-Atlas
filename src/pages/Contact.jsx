@@ -1,6 +1,18 @@
-import React, { useState ,useEffect} from 'react'
+import React, { useState } from 'react'
+import FooterApi from '../api/FooterApi.json'
+import { usePageTitle } from '../hooks/usePageTitle'
+
+const CONTACT_EMAIL = FooterApi.find((item) => item.icon === 'TbMailPlus')?.detail || ''
+
+// Opens the visitor's email app with the message filled in, addressed to Prerana.
+const openEmail = ({ username, email, message }) => {
+  const subject = `WorldAtlas: message from ${username.trim()}`
+  const body = `${message.trim()}\n\nFrom: ${username.trim()} <${email.trim()}>`
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
 
 const Contact = () => {
+  usePageTitle('Contact')
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -19,25 +31,15 @@ const Contact = () => {
     type: '' // 'success' or 'error'
   });
   
-  const [savedData, setSavedData] = useState(null);
-  const [allEmails, setAllEmails] = useState([]);
+  // The last message, kept in this browser so it can be edited and sent again.
+  const [savedData, setSavedData] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('contactForm')) || null;
+    } catch {
+      return null;
+    }
+  });
   const [isEditing, setIsEditing] = useState(false); // New state for edit mode
-
-  // Load saved data when component mounts
-  useEffect(() => {
-    const data = localStorage.getItem('contactForm');
-    if (data) {
-      setSavedData(JSON.parse(data));
-    }
-    
-    // Load all saved emails for duplicate check
-    const savedMessages = localStorage.getItem('allMessages');
-    if (savedMessages) {
-      const messages = JSON.parse(savedMessages);
-      const emails = messages.map(msg => msg.email);
-      setAllEmails(emails);
-    }
-  }, []);
 
   // Validation functions
   const validateName = (name) => {
@@ -53,25 +55,17 @@ const Contact = () => {
     return '';
   };
 
-  const validateEmail = (email, checkDuplicate = true) => {
+  // Someone may write more than once, so the same email address is allowed again.
+  const validateEmail = (email) => {
     if (!email.trim()) {
       return 'Email is required';
     }
-    
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(email.trim())) {
       return 'Invalid email address';
     }
-    
-    // Check for duplicate email (skip if editing and email hasn't changed)
-    if (checkDuplicate && email.trim() && allEmails.includes(email)) {
-      // If we're editing and the email is the same as the saved data's email, don't show duplicate error
-      if (isEditing && savedData && email === savedData.email) {
-        return '';
-      }
-      return 'Email already exists';
-    }
-    
+
     return '';
   };
 
@@ -100,7 +94,7 @@ const Contact = () => {
   // Validate all fields and update errors
   const validateAllFields = () => {
     const nameError = validateName(formData.username);
-    const emailError = validateEmail(formData.email, true);
+    const emailError = validateEmail(formData.email);
     const messageError = validateMessage(formData.message);
     
     setErrors({
@@ -129,7 +123,7 @@ const Contact = () => {
         error = validateName(value);
         break;
       case 'email':
-        error = validateEmail(value, true);
+        error = validateEmail(value);
         break;
       case 'message':
         error = validateMessage(value);
@@ -174,14 +168,11 @@ const Contact = () => {
     const newMessage = { ...formData, timestamp: new Date().toISOString() };
     const updatedMessages = [...messages, newMessage];
     localStorage.setItem('allMessages', JSON.stringify(updatedMessages));
-    
-    // Update emails list
-    const emails = updatedMessages.map(msg => msg.email);
-    setAllEmails(emails);
-    
+
     setSavedData(formData);
-    
-    showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+    openEmail(formData);
+
+    showToast('Your email app is opening with the message. Press Send there to deliver it.', 'success');
     
     // Reset form
     setFormData({ username: '', email: '', message: '' });
@@ -214,16 +205,13 @@ const Contact = () => {
       });
       
       localStorage.setItem('allMessages', JSON.stringify(updatedMessages));
-      
-      // Update emails list
-      const emails = updatedMessages.map(msg => msg.email);
-      setAllEmails(emails);
     }
-    
+
     // Update saved data in state
     setSavedData(formData);
-    
-    showToast('Message updated successfully!', 'success');
+    openEmail(formData);
+
+    showToast('Message updated. Your email app is opening so you can send it.', 'success');
     
     // Reset form and edit mode
     setFormData({ username: '', email: '', message: '' });
@@ -247,12 +235,8 @@ const Contact = () => {
         msg.message !== savedData?.message
       );
       localStorage.setItem('allMessages', JSON.stringify(updatedMessages));
-      
-      // Update emails list
-      const emails = updatedMessages.map(msg => msg.email);
-      setAllEmails(emails);
     }
-    
+
     // Clear saved data from state
     setSavedData(null);
     
@@ -326,8 +310,10 @@ const Contact = () => {
           </div>
 
           <div className='form-group'>
-            <input 
-              type='text'
+            <input
+              type='email'
+              autoComplete='email'
+              aria-label='Your email'
               placeholder='Enter your email'
               name='email'
               value={formData.email}
@@ -380,7 +366,7 @@ const Contact = () => {
       {savedData && (
         <div className='saved-data'>
           <div className='saved-data-header'>
-            <h3>Last Saved Data:</h3>
+            <h3>Your last message (saved in this browser):</h3>
             <div className='action-buttons'>
               <button 
                 onClick={handleEditData}
